@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialidades Médicas</title>
+    <link rel="icon" href="img/icon-logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- ============================ NAVBAR ============================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Clínica Salud</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuBlog"
+                aria-controls="menuBlog" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuBlog">
+                <ul class="navbar-nav mx-auto text-center mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Regresar al Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="especialidades.html">Especialidades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="citas.html">Citas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reservas.html">Reservas</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <section class="hero-mochila text-center mb-4">
+            <div class="chip reveal">
+                🩺 Especialidades Médicas
+            </div>
+            <h2 class="display-6 mt-3 mb-2 title-gradient reveal">Nuestros Servicios</h2>
+            <p class="subtitle lead reveal delay-1">
+                Atención profesional en las principales áreas de la salud.
+            </p>
+        </section>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <!-- Cardiología -->
+            <div class="col">
+                <div class="card h-100 shadow-sm article-card">
+                    <div class="country-badge">Cardiología</div>
+                    <img src="img/img-cardiologia.png" class="card-img-top" alt="Cardiología" />
+                    <div class="card-body">
+                        <h5 class="card-title">Cardiología</h5>
+                        <p class="card-text">Diagnóstico y tratamiento de enfermedades del corazón y sistema circulatorio.</p>
+                        <a href="reservas.html" class="btn btn-solid w-100 mt-2"><i class="bi bi-calendar-check"></i> Reservar</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Pediatría -->
+            <div class="col">
+                <div class="card h-100 shadow-sm article-card">
+                    <div class="country-badge">Pediatría</div>
+                    <img src="img/img-pediatria.png" class="card-img-top" alt="Pediatría" />
+                    <div class="card-body">
+                        <h5 class="card-title">Pediatría</h5>
+                        <p class="card-text">Atención médica integral para niños, desde recién nacidos hasta adolescentes.</p>
+                        <a href="reservas.html" class="btn btn-solid w-100 mt-2"><i class="bi bi-calendar-check"></i> Reservar</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Traumatología -->
+            <div class="col">
+                <div class="card h-100 shadow-sm article-card">
+                    <div class="country-badge">Traumatología</div>
+                    <img src="img/img-traumatologia.png" class="card-img-top" alt="Traumatología" />
+                    <div class="card-body">
+                        <h5 class="card-title">Traumatología</h5>
+                        <p class="card-text">Prevención, diagnóstico y tratamiento de lesiones óseas, musculares y articulares.</p>
+                        <a href="reservas.html" class="btn btn-solid w-100 mt-2"><i class="bi bi-calendar-check"></i> Reservar</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Puedes agregar más especialidades aquí -->
+        </div>
+    </div>
+</body>
+</html>

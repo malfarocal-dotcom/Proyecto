@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar Cita | Clínica</title>
+    <link rel="icon" href="img/icon-logo.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+
+<body style="background: var(--bg1); min-height: 100vh;">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Clínica Salud</a>
+        </div>
+    </nav>
+</div>
+<!-- Botón flotante para regresar a especialidades -->
+<a href="especialidades.html" title="Volver a especialidades" style="position:fixed;right:24px;bottom:24px;z-index:9999;display:inline-block;background:var(--accent1,#0170d9);color:#fff;border-radius:50%;width:56px;height:56px;box-shadow:0 2px 8px #0002;text-align:center;line-height:56px;font-size:2rem;transition:background 0.2s;">
+    <i class="bi bi-arrow-left"></i>
+</a>
+                        <div class="mt-2 text-center">
+                            <a href="index.html" class="btn btn-outline-secondary">
+                                Volver al inicio
+                            </a>
+                        </div>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="card shadow-lg" style="border-radius: var(--radius);">
+                    <div class="card-body p-4">
+                        <h2 class="mb-4 text-center" style="color: var(--accent1);">Reservar Cita Médica</h2>
+                        <form id="formReserva" autocomplete="off">
+                            <div class="mb-3">
+                                <label for="dni" class="form-label">DNI o Documento</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="dni" name="dni" required
+                                        pattern="[0-9]{8}" maxlength="8" placeholder="Ingrese DNI">
+                                    <button class="btn btn-outline-primary" type="button" id="buscarDni"
+                                        title="Buscar por DNI"><i class="bi bi-search"></i></button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" required
+                                    placeholder="Nombre completo aparecerá aquí">
+                            </div>
+                            <div class="mb-3">
+                                <label for="especialidad" class="form-label">Especialidad deseada</label>
+                                <select class="form-select" id="especialidad" name="especialidad" required>
+                                    <option value="">Seleccione una opción</option>
+                                    <option>Cardiología</option>
+                                    <option>Pediatría</option>
+                                    <option>Traumatología</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="fecha" class="form-label">Fecha de la cita</label>
+                                <input type="date" class="form-control" id="fecha" name="fecha" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="hora" class="form-label">Hora de la cita</label>
+                                <input type="time" class="form-control" id="hora" name="hora" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary"
+                                    style="background: var(--accent1); border: none;">Reservar</button>
+                            </div>
+                        </form>
+                        <div id="confirmacion" class="alert mt-4 d-none"></div>
+                            <div class="mt-4 text-center">
+                                <a href="citas.html" class="btn btn-outline-primary">
+                                    Ver listado de citas reservadas
+                                </a>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="js/formulario.js"></script>
+
+</body>
+
+</html>

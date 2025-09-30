@@ -1,0 +1,639 @@
+/* =============================================================================
+   BASE / GLOBAL
+   ========================================================================== */
+
+/* === GLOBAL: Variables, reset y tipografía === */
+:root {
+  --bg1: #e9f9fe;
+  /* fondo muy claro */
+  --bg2: #d2f3fd;
+  --ink: #0f172a;
+  /* texto oscuro */
+  --accent1: #0170d9;
+  /* azul */
+  --accent2: #00b9ea;
+  /* celeste */
+  --radius: 16px;
+  --padY: 3.5rem;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================================================================
+   HEADER / NAVBAR
+   ========================================================================== */
+
+/* === HEADER: Barra de navegación === */
+.navbar-custom {
+  background: linear-gradient(90deg, #2797ff, #3760e6);
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Marca */
+.navbar-custom .navbar-brand {
+  color: #000;
+  font-size: 1.3rem;
+}
+
+.navbar-custom .navbar-brand:hover {
+  color: #333;
+}
+
+/* Links de la navbar */
+.navbar-custom .nav-link {
+  position: relative;
+  color: #000;
+  margin: 0 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: Tahoma, Geneva, Verdana, sans-serif;
+  transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+  color: #00f7ff;
+  /* naranja al hover/activo */
+}
+
+/* Subrayado animado */
+.navbar-custom .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #99f0dd, #00ffbf);
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+
+.navbar-custom .nav-link:hover::after {
+  width: 100%;
+}
+
+/* Botón hamburguesa */
+.navbar-custom .navbar-toggler {
+  border-color: #000;
+}
+
+.navbar-custom .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* =============================================================================
+   HOME / INICIO
+   ========================================================================== */
+
+/* === HOME: Hero (imagen + cuadrados animados) === */
+.hero-container {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  /* no cortar los cuadrados animados */
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* mantiene proporción */
+  object-fit: contain;
+  /* no recorta */
+  max-height: none;
+  /* evita límites que achatan */
+}
+
+/* Cuadrados animados */
+.animated-squares {
+  position: absolute;
+  inset: 0 0 0 0;
+  pointer-events: none;
+  /* no bloquea clics */
+}
+
+.square {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: rgba(0, 247, 255, 0.8);
+  /* amarillo dorado */
+  animation: float-square 10s infinite ease-in-out;
+  opacity: 0;
+}
+
+/* Posiciones y delays distintos */
+.square:nth-child(1) {
+  left: 10%;
+  bottom: -40px;
+  animation-delay: 0s;
+}
+
+.square:nth-child(2) {
+  left: 25%;
+  bottom: -40px;
+  animation-delay: 1s;
+}
+
+.square:nth-child(3) {
+  left: 40%;
+  bottom: -40px;
+  animation-delay: 3s;
+}
+
+.square:nth-child(4) {
+  left: 60%;
+  bottom: -40px;
+  animation-delay: 1s;
+}
+
+.square:nth-child(5) {
+  left: 75%;
+  bottom: -40px;
+  animation-delay: 3s;
+}
+
+.square:nth-child(6) {
+  left: 90%;
+  bottom: -40px;
+  animation-delay: 4s;
+}
+
+/* Animación de subida */
+@keyframes float-square {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-400px) rotate(180deg);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-800px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* === HOME: Bloque hero de texto (chip, título y subtítulo) === */
+.hero-mochila {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: var(--padY) 1.25rem;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+  border: 1px solid rgba(0, 0, 0, .05);
+}
+
+/* Título con degradado */
+.title-gradient {
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: .25rem 0 .5rem;
+}
+
+/* Subtítulo */
+.subtitle {
+  color: #333;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Chip */
+.chip {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .85);
+  font-size: .85rem;
+  color: var(--ink);
+}
+
+/* Botones decorativos (opcional) */
+.btn-ghost {
+  border: 1px solid rgba(0, 0, 0, .1);
+  color: var(--ink);
+  background: rgba(255, 255, 255, .65);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .9);
+}
+
+.btn-solid {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(1, 112, 217, .3);
+}
+
+.btn-solid:hover {
+  filter: brightness(1.07);
+}
+
+/* === HOME: Cards del inicio === */
+#inicio {
+  text-align: center;
+  padding: 30px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin: 15px auto;
+  max-width: 400px;
+  padding: 15px;
+  background: #fff;
+}
+
+.card img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* Botón “Me gusta” (si no usas el de Bootstrap) */
+.like-btn {
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.like-btn:hover {
+  background: #084298;
+}
+
+/* Imágenes uniformes en cards Bootstrap */
+.card-img-top {
+  width: 100%;
+  height: 400px;
+  /* ajusta al alto de tu imagen de referencia */
+  object-fit: cover;
+  /* recorta sin deformar */
+}
+
+/* Badge de país + contenedor relativo */
+.article-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+  transition: transform .2s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+}
+
+.country-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font-size: .9rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(2px);
+}
+
+
+#npPreview {
+  background: #f4f4f4;
+}
+
+/* =============================================================================
+   ARTÍCULOS DESTACADOS
+   ========================================================================== */
+
+/* === ARTÍCULOS: Sección destacados === */
+#articulos {
+  scroll-margin-top: 80px;
+}
+
+#articulos h2 {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: .5px;
+  margin-bottom: 1.25rem;
+}
+
+/* Tarjeta destacada */
+.article-feature {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, #fffef8);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.article-feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+}
+
+/* Imagen destacada */
+.article-feature .art-hero {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: #000;
+}
+
+.article-feature .art-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform .5s ease, opacity .4s ease;
+  opacity: .95;
+}
+
+.article-feature:hover .art-hero img {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+/* Gradiente y título sobre la foto */
+.article-feature .art-hero-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding: .6rem .9rem .8rem;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .65));
+}
+
+.article-feature .art-hero-caption h3 {
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+  margin: 0;
+}
+
+/* Badge de país */
+.badge-country {
+  align-self: flex-start;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .15);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, .35);
+}
+
+/* Cuerpo de la tarjeta */
+.article-feature .card-body {
+  padding: 14px 16px 16px;
+}
+
+/* Lista limpia + bullets personalizados */
+.mini-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 .6rem;
+}
+
+.mini-list li {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  font-size: .95rem;
+  padding: .28rem 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.mini-list li:last-child {
+  border-bottom: 0;
+}
+
+.mini-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd24a;
+  /* amarillo suave */
+  box-shadow: 0 0 0 2px rgba(255, 210, 74, .25);
+  margin-top: .35rem;
+}
+
+/* =============================================================================
+   GALERÍA (CAROUSEL)
+   ========================================================================== */
+
+/* === GALERÍA: Sección full-bleed === */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Imágenes del carrusel */
+.galeria-img {
+  display: block;
+  width: 100%;
+  height: 75vh;
+  /* 60–80vh recomendado */
+  object-fit: cover;
+  /* rellena sin deformar */
+  object-position: center;
+}
+
+/* Contenedor del carrusel */
+#galeria .carousel {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* =============================================================================
+   CONTACTO
+   ========================================================================== */
+
+/* === CONTACTO: Sección y formulario === */
+.contacto-section {
+  background: linear-gradient(90deg, #1173e4, #6ebeff);
+  width: 100%;
+}
+
+.contacto-form {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+}
+
+/* Botón (si no usas .btn-success de Bootstrap) */
+.btn-enviar {
+  background-color: #28a745;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.btn-enviar:hover {
+  background-color: #218838;
+}
+
+/* =============================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+/* === RESPONSIVE: Ajustes en pantallas grandes === */
+@media (min-width: 992px) {
+  #articulos .col-md-4 {
+    padding-left: .6rem;
+    padding-right: .6rem;
+  }
+}
+
+/* =============================================================================
+   ACCESIBILIDAD / MOVIMIENTO REDUCIDO
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animated-squares,
+  .article-feature img {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #galeria .carousel {
+    animation: none !important;
+  }
+}
+
+/* ===== HERO base ===== */
+.hero-container{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;        /* MÓVIL: mantiene proporción sin hacerse enorme */
+  overflow: hidden;
+}
+
+.hero-img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* que llene sin deformar */
+  object-position: center 30%;  /* levanta el foco (ajústalo según tu fondo) */
+}
+
+/* Overlay centrado y respirando mejor en móvil */
+.hero-overlay{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  padding: 1rem;                /* menos padding en móvil */
+  background: rgba(0,0,0,.35);  /* oscurece un poco para legibilidad */
+}
+
+.hero-overlay h1{
+  margin: 0 0 .5rem;
+  font-size: clamp(1.25rem, 4.5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.hero-overlay p{
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(.95rem, 3.5vw, 1.1rem);
+}
+
+.hero-overlay .btn{
+  margin-top: .75rem;
+  padding: .6rem 1.1rem;
+  font-size: clamp(.9rem, 3.2vw, 1rem);
+  border-radius: .75rem;
+}
+
+/* Opcional: esconde los cuadritos animados en pantallas pequeñas */
+@media (max-width: 575.98px){
+  .animated-squares{ display:none; }
+}
+
+/* ====== Desktop / tablets ====== */
+@media (min-width: 768px){
+  .hero-container{
+    aspect-ratio: auto;   /* deja la proporción libre... */
+    height: 100vh;        /* ...y usa pantalla completa en grande */
+    min-height: 560px;    /* evita que quede bajito en laptops */
+  }
+  .hero-overlay{
+    padding: 2rem 1.25rem;
+    background: rgba(0,0,0,.4);
+  }
+  .hero-overlay h1{
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .hero-overlay p{
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    max-width: 60ch;
+  }
+  .hero-overlay .btn{
+    font-size: 1.05rem;
+    padding: .75rem 1.25rem;
+  }
+}
+
+/* Accesibilidad: si el usuario prefiere menos animación */
+@media (prefers-reduced-motion: reduce){
+  .animated-squares *{
+    animation: none !important;
+  }
+}
+
+
+/* Opcional: ajustar alto mínimo en móviles para evitar scroll incómodo */
+/* Mantener el mismo “tamaño” que el formulario incrustado */
+.google-embed{ 
+  min-height: 520px;
+}
+.google-embed iframe{
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 768px){
+  .google-embed{ 
+    min-height: 640px;
+  }
+}
